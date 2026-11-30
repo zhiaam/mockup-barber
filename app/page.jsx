@@ -1,38 +1,38 @@
-import HeroCarousel from "@/components/HeroCarousel";
-import AboutSection from "@/components/AboutSection";
-import VisionMission from "@/components/VisionMission";
-import Gallery from "@/components/Gallery";
-import Services from "@/components/Services";
-import ContactSection from "@/components/ContactSection";
+import Hero from "@/components/sections/Hero";
+import AboutSection from "@/components/sections/AboutSection";
+import Services from "@/components/sections/Services";
+import Gallery from "@/components/sections/Gallery";
+import BookingCTA from "@/components/sections/BookingCTA";
 
 export default function Home() {
   return (
-    <main>
-      {/* Spacer untuk sticky header */}
-      <div className="h-[72px]" />
+    <main className="bg-background text-primary overflow-hidden">
+      {/* Spacer for fixed header */}
+      <div className="h-[80px]" />
 
+      {/* Hero Section */}
       <section id="home">
-        <HeroCarousel />
+        <Hero />
       </section>
 
+      {/* About Preview */}
       <section id="about">
         <AboutSection />
       </section>
 
-      <section id="vision">
-        <VisionMission />
-      </section>
-
-      <section id="gallery">
-        <Gallery />
-      </section>
-
+      {/* Services Preview */}
       <section id="services">
         <Services />
       </section>
 
-      <section id="contact">
-        <ContactSection />
+      {/* Gallery Preview */}
+      <section id="gallery">
+        <Gallery />
+      </section>
+
+      {/* Booking CTA */}
+      <section id="booking">
+        <BookingCTA />
       </section>
     </main>
   );

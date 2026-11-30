@@ -1,6 +1,8 @@
 import { DM_Sans, Barlow } from "next/font/google";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import { CartProvider } from "@/lib/CartContext";
+import { ThemeProvider } from "@/lib/ThemeContext";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -20,78 +22,130 @@ const barlow = Barlow({
 ========================= */
 export const metadata = {
   title: {
-    default: "PT. Benny Group",
-    template: "%s | PT. Benny Group",
+    default: "Modern Barbershop",
+    template: "%s | Modern Barbershop",
   },
+
   description:
-    "PT. Benny Group adalah grup perusahaan Indonesia yang bergerak di berbagai sektor usaha dengan komitmen profesionalisme dan keberlanjutan.",
+    "Modern Barbershop menghadirkan pengalaman grooming premium dengan layanan haircut, beard trim, hot towel shave, dan styling profesional untuk pria modern.",
+
   keywords: [
-    "PT Benny Group",
-    "Benny Group",
-    "Perusahaan Indonesia",
-    "Holding Company",
-    "Jasa Profesional",
+    "Barbershop",
+    "Modern Barbershop",
+    "Haircut",
+    "Beard Trim",
+    "Skin Fade",
+    "Hot Towel Shave",
+    "Men Grooming",
+    "Barber Jakarta",
+    "Premium Barbershop",
   ],
-  authors: [{ name: "PT. Benny Group" }],
-  creator: "PT. Benny Group",
-  metadataBase: new URL("https://bennygroup.co.id"),
+
+  authors: [{ name: "Modern Barbershop" }],
+
+  creator: "Modern Barbershop",
+
+  metadataBase: new URL("https://modernbarbershop.com"),
 
   openGraph: {
-    title: "PT. Benny Group",
+    title: "Modern Barbershop",
+
     description:
-      "Grup perusahaan Indonesia dengan beragam lini usaha dan komitmen profesional.",
-    url: "https://bennygroup.co.id",
-    siteName: "PT. Benny Group",
+      "Premium grooming experience with professional haircut and barber services.",
+
+    url: "https://modernbarbershop.com",
+
+    siteName: "Modern Barbershop",
+
     images: [
       {
         url: "/assets/og-image.png",
         width: 1200,
         height: 630,
-        alt: "PT. Benny Group",
+        alt: "Modern Barbershop",
       },
     ],
-    locale: "id_ID",
+
+    locale: "en_US",
+
     type: "website",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "PT. Benny Group",
+
+    title: "Modern Barbershop",
+
     description:
-      "Grup perusahaan Indonesia dengan beragam lini usaha dan komitmen profesional.",
+      "Premium grooming experience with professional haircut and barber services.",
+
     images: ["/assets/og-image.png"],
+  },
+
+  icons: {
+    icon: "/favicon.ico",
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id">
-      <body className={`${dmSans.variable} ${barlow.variable} antialiased`}>
-        <Header />
-        {children}
-        <Footer />
+    <html lang="en">
+      <body
+        className={`
+          ${dmSans.variable}
+          ${barlow.variable}
+          antialiased
+          bg-background
+          text-primary
+        `}
+      >
+        <ThemeProvider>
+          <CartProvider>
+            <Header />
 
-        {/* Structured Data (JSON-LD) */}
+            {children}
+
+            <Footer />
+          </CartProvider>
+        </ThemeProvider>
+
+        {/* Structured Data */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "PT. Benny Group",
-              url: "https://bennygroup.co.id",
-              logo: "https://bennygroup.co.id/assets/logo.png",
+
+              "@type": "Barbershop",
+
+              name: "Modern Barbershop",
+
+              image:
+                "https://modernbarbershop.com/assets/og-image.png",
+
+              url: "https://modernbarbershop.com",
+
+              telephone: "+62-21-1234-5678",
+
+              address: {
+                "@type": "PostalAddress",
+
+                streetAddress: "Jl. Sudirman No. 25",
+
+                addressLocality: "Jakarta",
+
+                addressCountry: "ID",
+              },
+
               sameAs: [
                 "https://facebook.com",
                 "https://instagram.com",
-                "https://linkedin.com",
+                "https://x.com",
               ],
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "Jl. Contoh Raya No. 123",
-                addressLocality: "Jakarta",
-                addressCountry: "ID",
-              },
+
+              priceRange: "$$",
+
+              servesCuisine: undefined,
             }),
           }}
         />

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 body {
-  @apply font-secondary text-secondary;
+  @apply font-secondary text-secondary bg-background;
 }
 
 h1,
@@ -29,4 +29,16 @@ h6 {
 
 .h4 {
   @apply text-2xl font-semibold;
+}
+
+.section-padding {
+  @apply py-16 xl:py-24;
+}
+
+.container-custom {
+  @apply container mx-auto;
+}
+
+.card-shadow {
+  @apply shadow-custom rounded-2xl bg-surface;
 }
